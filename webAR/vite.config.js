@@ -3,16 +3,13 @@ import {defineConfig} from "vite";
 export default defineConfig({
 
     server: {
-        allowedHosts: [
-            'girlfriend-starring-rec-members.trycloudflare.com'
-        ],
         proxy: {
             "/api": {
-                target: "http://10.34.64.208:7070",
+                target: "http://127.0.0.1:7070",
                 changeOrigin: true
             },
             "/media": {
-                target: "http://10.34.64.208:9090",
+                target: "http://127.0.0.1:8081",
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/media/, "")
             }

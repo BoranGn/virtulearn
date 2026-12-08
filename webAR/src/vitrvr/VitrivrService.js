@@ -1,5 +1,5 @@
 export async function executeQuery(query) {
-    const response = await fetch("/api/sandbox/query", {
+    const response = await fetch("/api/fasnacht/query", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

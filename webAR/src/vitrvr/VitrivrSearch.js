@@ -23,7 +23,7 @@ export async function searchMedia(searchText) {
                 if (!path) {
                     continue;
                 }
-                const relativePath = path.split("/sandbox/media/")[1];
+                const relativePath = path.split("/media/")[1];
 
                 if (!relativePath) {
                     continue;
