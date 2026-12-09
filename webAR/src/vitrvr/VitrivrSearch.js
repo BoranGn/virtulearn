@@ -3,6 +3,8 @@ import {executeQuery} from "./VitrivrService";
 export async function searchMedia(searchText) {
             const query = createQuery(searchText);
             const response = await executeQuery(query);
+    console.log("Vitrivr response:", response);
+    console.log("Retrievables:", response.retrievables);
 
             const media = [];
             const seenUrls = new Set();
@@ -23,13 +25,13 @@ export async function searchMedia(searchText) {
                 if (!path) {
                     continue;
                 }
-                const relativePath = path.split("/media/")[1];
+                const relativePath = path.split("/virtulearn-media/")[1];
 
                 if (!relativePath) {
                     continue;
                 }
 
-                const url = "/media/" + relativePath;
+                const url = "/virtulearn-media/" + relativePath;
 
                 if (seenUrls.has(url)) {
                     continue;
@@ -65,10 +67,31 @@ function createQuery(text) {
                     limit: "50"
                 }
             },
+            ocr: {
+                field: "ocr",
+                inputs: {
+                    txt: "txt"
+                },
+                parameters: {
+                    limit: "50"
+                }
+            },
+            aggregator: {
+                factory: "WeightedScoreFusion",
+                inputs: {
+                    in0: "clip",
+                    in1: "ocr"
+                },
+                parameters: {
+                    weights: "0.7,0.3",
+                    p: "1",
+                    normalize: "true"
+                }
+            },
             relations: {
                 factory: "RelationExpander",
                 inputs: {
-                    in: "clip"
+                    in: "aggregator"
                 },
                 parameters: {
                     outgoing: "partOf"

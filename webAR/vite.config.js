@@ -1,20 +1,20 @@
-import {defineConfig} from "vite";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-
     server: {
         proxy: {
             "/api": {
-                target: "http://127.0.0.1:7070",
+                target: "http://10.34.64.81:7070",
                 changeOrigin: true
             },
-            "/media": {
-                target: "http://127.0.0.1:8081",
-                changeOrigin: true,
-                rewrite: (path) => path.replace(/^\/media/, "")
+            "/virtulearn-media": {
+                target: "http://10.34.64.81:9090",
+                changeOrigin: true
+            },
+            "/previews": {
+                target: "http://10.34.64.81:9090",
+                changeOrigin: true
             }
         }
     }
-
-
 });
