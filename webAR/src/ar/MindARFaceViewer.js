@@ -62,16 +62,11 @@ export class MindARFaceViewer {
     scaleModel(model, faceARSettings) {
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
 
         const targetWidth = faceARSettings.targetWidth ?? 1.2;
         const scaleFactor = targetWidth / size.x;
 
         model.scale.multiplyScalar(scaleFactor);
-
-        model.position.sub(
-            center.multiplyScalar(scaleFactor)
-        );
 
         model.position.x += faceARSettings.offsetX ?? 0;
         model.position.y += faceARSettings.offsetY ?? 0;

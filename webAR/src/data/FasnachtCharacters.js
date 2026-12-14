@@ -3,7 +3,14 @@ export const fasnachtCharacters = [
         id: "waggis",
         name: "Waggis",
         type: "SOURCE:MESH",
-        path: "/models/j.glb",
+        path: "/models/alti-dante.glb",
+
+        faceAR: {
+            targetWidth: 1.9,
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: -0.25
+        },
 
         imageAR: {
             targetPath: "/targets/fasnacht-characters.mind",
@@ -55,6 +62,13 @@ Try to catch them! It's not hard, I swear.`
         type: "SOURCE:MESH",
         path: "/models/alti-dante.glb",
 
+        faceAR: {
+            targetWidth: 3.4,
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: -0.60
+        },
+
         imageAR: {
             targetPath: "/targets/fasnacht-characters.mind",
         },
@@ -94,7 +108,14 @@ for when it comes to money, she never holds back!`
         id: "ueli",
         name: "Ueli",
         type: "SOURCE:MESH",
-        path: "/models/ueli.glb",
+        path: "/models/alti-dante.glb",
+
+        faceAR: {
+            targetWidth: 1.7,
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: -0.15
+        },
 
         imageAR: {
             targetPath: "/targets/fasnacht-characters.mind",
@@ -134,10 +155,13 @@ for only then can he play such pranks.`
         id: "dummpeter",
         name: "Dummpeter",
         type: "SOURCE:MESH",
-        path: "/models/j.glb",
-        faceAR: {
-            targetWidth: 1.4,
-            offsetZ: -0.35
+        path: "/models/alti-dante.glb",
+
+        faceARSettings: {
+            targetWidth: 1.7,
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: -0.15
         },
 
         imageAR: {
@@ -182,10 +206,13 @@ he'd much rather daydream than be here.`
         id: "altfrangg",
         name: "Altfrangg",
         type: "SOURCE:MESH",
-        path: "/models/alt-frangg.glb",
-        faceAR: {
-            targetWidth: 1.4,
-            offsetZ: -0.35
+        path: "/models/alti-dante.glb",
+
+        faceARSettings: {
+            targetWidth: 1.7,
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: -0.15
         },
 
         imageAR: {
@@ -225,10 +252,13 @@ he enjoys these wonderful Fasnacht days.`
         id: "pierrot",
         name: "Pierrot",
         type: "SOURCE:MESH",
-        path: "/models/pierrot.glb",
-        faceAR: {
-            targetWidth: 1.4,
-            offsetZ: -0.35
+        path: "/models/alti-dante.glb",
+
+        faceARSettings: {
+            targetWidth: 1.7,
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: -0.15
         },
 
         imageAR: {
