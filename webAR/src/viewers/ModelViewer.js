@@ -78,6 +78,7 @@ export class ModelViewer{
 
         scene.environment = this.environmentMap;
         scene.environmentIntensity = 0.5;
+        scene.add(new THREE.AmbientLight(0xffffff, 0.3));
 
         this.modelGroup = null;
         this.activeScene = scene;
@@ -124,7 +125,7 @@ export class ModelViewer{
         const limitingFov = Math.min(verticalFov, horizontalFov);
         const cameraDistance = radius / Math.sin(limitingFov / 2);
 
-        this.camera.position.set(0, 0, cameraDistance * 1.2);
+        this.camera.position.set(0, 0, cameraDistance * 0.7);
         this.camera.lookAt(0, 0, 0);
     }
 

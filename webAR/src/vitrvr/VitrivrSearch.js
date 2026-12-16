@@ -3,8 +3,7 @@ import {executeQuery} from "./VitrivrService";
 export async function searchMedia(searchText) {
             const query = createQuery(searchText);
             const response = await executeQuery(query);
-    console.log("Vitrivr response:", response);
-    console.log("Retrievables:", response.retrievables);
+    console.log("vitrivr response:", response);
 
             const media = [];
             const seenUrls = new Set();

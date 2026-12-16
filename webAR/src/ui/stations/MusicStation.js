@@ -11,7 +11,7 @@ const musicTexts = {
         listen: "Anhören",
         viewInstrument: "Instrument ansehen",
         previous: "← Zurück",
-        viewerHint: "Tippe auf das Instrument, um mehr zu erfahren.",
+        viewerHint: "Drehe, vergrössere und tippe auf das Instrument.",
         pause: "Pause"
     },
     en: {
@@ -21,9 +21,9 @@ const musicTexts = {
         instruments: "Instruments of traditional clique music",
         audioSample: "Audio sample",
         listen: "Listen",
-        viewInstrument: "View instrument",
+        viewInstrument: "View the instrument",
         previous: "← Back",
-        viewerHint: "Tap the instrument to learn more.",
+        viewerHint: "Rotate, zoom in and tap the instrument.",
         pause: "Pause"
     }
 };
@@ -322,11 +322,9 @@ export class MusicStation {
         const instrument = fasnachtInstruments[this.currentIndex];
         const language = this.languageSelect.value;
 
-        this.objectTitle.textContent =
-            instrument.translations[language].name;
+        this.objectTitle.textContent = instrument.translations[language].name;
 
-        this.objectDescription.textContent =
-            instrument.translations[language].description;
+        this.objectDescription.textContent = instrument.translations[language].longDescription;
 
         this.updateAudioButtons();
     }
