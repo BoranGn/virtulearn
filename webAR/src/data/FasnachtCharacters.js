@@ -3,17 +3,18 @@ export const fasnachtCharacters = [
         id: "waggis",
         name: "Waggis",
         type: "SOURCE:MESH",
-        path: "/models/alti-dante.glb",
+        path: "/virtulearn-media/masks/3d/waggis.glb",
 
         faceAR: {
-            targetWidth: 1.9,
+            targetWidth: 5.4,
             offsetX: 0,
             offsetY: 0,
-            offsetZ: -0.25
+            offsetZ: -0.8
         },
 
         imageAR: {
             targetPath: "/targets/fasnacht-characters.mind",
+            scaleMultiplier: 0.7
         },
 
         translations: {
@@ -60,7 +61,7 @@ Try to catch them! It's not hard, I swear.`
         id: "alti-dante",
         name: "Alti Dante",
         type: "SOURCE:MESH",
-        path: "/models/alti-dante.glb",
+        path: "/virtulearn-media/masks/3d/alti-dante.glb",
 
         faceAR: {
             targetWidth: 3.4,
@@ -71,6 +72,7 @@ Try to catch them! It's not hard, I swear.`
 
         imageAR: {
             targetPath: "/targets/fasnacht-characters.mind",
+            scaleMultiplier: 0.7
         },
 
         translations: {
@@ -108,17 +110,17 @@ for when it comes to money, she never holds back!`
         id: "ueli",
         name: "Ueli",
         type: "SOURCE:MESH",
-        path: "/models/alti-dante.glb",
-
+        path: "/virtulearn-media/masks/3d/ueli.glb",
         faceAR: {
-            targetWidth: 1.7,
+            targetWidth: 4.4,
             offsetX: 0,
             offsetY: 0,
-            offsetZ: -0.15
+            offsetZ: -0.5
         },
 
         imageAR: {
             targetPath: "/targets/fasnacht-characters.mind",
+            scaleMultiplier: 0.5
         },
 
         translations: {
@@ -154,8 +156,8 @@ for only then can he play such pranks.`
     {
         id: "dummpeter",
         name: "Dummpeter",
-        type: "SOURCE:MESH",
-        path: "/models/alti-dante.glb",
+        type: "SOURCE:IMAGE",
+        path: "/virtulearn-media/masks/placeholders/dummpeter.png",
 
         faceARSettings: {
             targetWidth: 1.7,
@@ -205,8 +207,8 @@ he'd much rather daydream than be here.`
     {
         id: "altfrangg",
         name: "Altfrangg",
-        type: "SOURCE:MESH",
-        path: "/models/alti-dante.glb",
+        type: "SOURCE:IMAGE",
+        path: "/virtulearn-media/masks/placeholders/altfrangg.png",
 
         faceARSettings: {
             targetWidth: 1.7,
@@ -251,8 +253,8 @@ he enjoys these wonderful Fasnacht days.`
     {
         id: "pierrot",
         name: "Pierrot",
-        type: "SOURCE:MESH",
-        path: "/models/alti-dante.glb",
+        type: "SOURCE:IMAGE",
+        path: "/virtulearn-media/masks/placeholders/pierrot.png",
 
         faceARSettings: {
             targetWidth: 1.7,

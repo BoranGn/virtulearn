@@ -2,7 +2,7 @@ export const fasnachtMusicStyles = [
     {
         id: "clique",
         audio: {
-            path: "/audios/clique-music.mp3"
+            path: "/virtulearn-media/music/audios/clique-music.mp3"
         },
         translations: {
             de: {
@@ -16,9 +16,9 @@ export const fasnachtMusicStyles = [
         }
     },
     {
-        id: "guggen",
+        id: "gugge",
         audio: {
-            path: "/audios/guggen-music.mp3"
+            path: "/virtulearn-media/music/audios/gugge-music.mp3"
         },
         translations: {
             de: {

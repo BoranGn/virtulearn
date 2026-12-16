@@ -12,19 +12,21 @@ const quizTexts = {
         incorrect: "Leider falsch. Versuche es nochmals!",
         completed: "Quiz abgeschlossen!",
         restart: "Quiz wiederholen",
-        viewerHint: "Schau dir die Larve genauer an …",
+        meshHint: "Drehe, vergrössere und tippe auf die Larve.",
+        imageHint: "Tippe auf das Bild, um mehr zu erfahren.",
     },
     en: {
         title: "Many Masks, Many Stories",
         instructions: "Read the verse and find out which Fasnacht character is being described.",
         previous: "← Back",
         next: "Next →",
-        viewMask: "View mask",
+        viewMask: "View the mask",
         correct: "Correct! You recognised the Fasnacht character.",
         incorrect: "Not quite. Try again!",
         completed: "Quiz completed!",
         restart: "Restart quiz",
-        viewerHint: "Take a closer look at the mask …",
+        meshHint: "Rotate, zoom in and tap the mask.",
+        imageHint: "Tap the image to learn more",
 
     }
 };
@@ -117,7 +119,6 @@ export class FasnachtCharacterQuiz {
         this.quizPreviousButton.textContent = texts.previous;
         this.previousButton.textContent = texts.previous;
         this.nextButton.textContent = texts.next;
-        this.viewerHintText.textContent = texts.viewerHint;
 
         if (this.currentView === "quiz") {
             this.renderQuestion();
@@ -125,6 +126,12 @@ export class FasnachtCharacterQuiz {
             const character = this.questions[this.currentIndex];
 
             this.objectDescription.textContent = character.translations[language].description;
+
+            if (character.type === "SOURCE:IMAGE") {
+                this.viewerHintText.textContent = texts.imageHint;
+            } else {
+                this.viewerHintText.textContent = texts.meshHint;
+            }
         } else {
             this.finishQuiz();
         }
@@ -222,8 +229,13 @@ export class FasnachtCharacterQuiz {
         this.objectDescription.textContent = character.translations[language].description;
 
         this.objectDescription.hidden = true;
-        this.viewerHint.hidden = false;
+        if (character.type === "SOURCE:IMAGE") {
+            this.viewerHintText.textContent = quizTexts[language].imageHint;
+        } else {
+            this.viewerHintText.textContent = quizTexts[language].meshHint;
+        }
 
+        this.viewerHint.hidden = false;
         try {
             const loaded = await this.mediaViewer.displayMedia(character);
             if (!loaded) {
@@ -234,6 +246,10 @@ export class FasnachtCharacterQuiz {
                 this.questions[this.currentIndex] !== character) {
                 return;
             }
+            if (character.type === "SOURCE:IMAGE") {
+                return;}
+
+
 
             this.arController.setObject(
                 character,

@@ -3,6 +3,8 @@ import {MindARThree} from "mind-ar/dist/mindar-image-three.prod.js";
 import {disposeModel, loadModel} from "../utils/ModelUtils.js";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 
+const TARGET_WIDTH = 0.21;
+
 export class MindARImageViewer {
     constructor(container) {
         this.container = container;
@@ -10,7 +12,7 @@ export class MindARImageViewer {
         this.model = null;
         this.environmentTarget = null;
         this.anchor = null;
-        this.rotationGroup = null;
+        this.modelGroup = null;
     }
 
     async start(modelPath, imageARSettings) {
@@ -54,22 +56,15 @@ export class MindARImageViewer {
 
             this.model = await loadModel(modelPath);
 
-            const modelGroup = this.scaleModel(this.model);
+            this.modelGroup = this.scaleModel(this.model, imageARSettings);
+            const box = new THREE.Box3().setFromObject(this.modelGroup);
 
-            this.rotationGroup = new THREE.Group();
+            const wallDistance = 0.05;
 
-            this.rotationGroup.add(modelGroup);
-            this.anchor.group.add(this.rotationGroup);
-
+            this.modelGroup.position.z = -box.min.z + wallDistance / TARGET_WIDTH;
+            this.anchor.group.add(this.modelGroup);
             await this.mindar.start();
-
-            const startTime = performance.now();
-
-            renderer.render(scene, camera);
-
             renderer.setAnimationLoop(() => {
-                const elapsedTime = (performance.now() - startTime) / 1000;
-                this.rotationGroup.rotation.z = elapsedTime * 0.5;
                 renderer.render(scene, camera);
             });
 
@@ -81,13 +76,14 @@ export class MindARImageViewer {
 
 
 
-    scaleModel(model) {
+    scaleModel(model, imageARSettings) {
         const box = new THREE.Box3().setFromObject(model);
         const center = box.getCenter(new THREE.Vector3());
 
-        const targetWidth = 0.21;
+        const scaleMultiplier = imageARSettings.scaleMultiplier ?? 1;
 
-        const scaleFactor = 1 / targetWidth;
+
+        const scaleFactor = scaleMultiplier / TARGET_WIDTH;
 
         model.position.sub(center);
 
@@ -95,13 +91,7 @@ export class MindARImageViewer {
 
         modelGroup.add(model);
         modelGroup.scale.setScalar(scaleFactor);
-        modelGroup.rotation.x = THREE.MathUtils.degToRad(85);
 
-        const rotatedBox = new THREE.Box3().setFromObject(modelGroup);
-
-        const hoverHeight = 0.08;
-
-        modelGroup.position.z = -rotatedBox.min.z + hoverHeight / targetWidth;
         return modelGroup;
     }
 
@@ -118,16 +108,16 @@ export class MindARImageViewer {
                 this.mindar.stop();
             }
         } finally {
-            if (this.rotationGroup !== null) {
-                disposeModel(this.rotationGroup, scene.environment);
-                this.rotationGroup = null;
+            if (this.modelGroup !== null) {
+                this.modelGroup.removeFromParent();
+                disposeModel(this.modelGroup, scene.environment);
+                this.modelGroup = null;
             }
 
 
             this.model = null;
 
             this.anchor.group.visible = false;
-            this.anchor.visible = false;
 
             renderer.clear();
 
