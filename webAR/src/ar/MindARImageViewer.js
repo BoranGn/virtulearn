@@ -3,7 +3,7 @@ import {MindARThree} from "mind-ar/dist/mindar-image-three.prod.js";
 import {disposeModel, loadModel} from "../utils/ModelUtils.js";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 
-const TARGET_WIDTH = 0.21;
+const TARGET_WIDTH = 0.237;
 
 export class MindARImageViewer {
     constructor(container) {
