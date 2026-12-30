@@ -7,7 +7,6 @@ const musicTexts = {
         instructions: "Entdecke die Musik der Basler Fasnacht.",
         musicStyles: "Musikstile entdecken",
         instruments: "Instrumente der Cliquenmusik",
-        audioSample:"Hörbeispiel",
         listen: "Anhören",
         viewInstrument: "Instrument ansehen",
         previous: "← Zurück",
@@ -19,7 +18,6 @@ const musicTexts = {
         instructions: "Discover the music of Basler Fasnacht.",
         musicStyles: "Discover music styles",
         instruments: "Instruments of traditional clique music",
-        audioSample: "Audio sample",
         listen: "Listen",
         viewInstrument: "View the instrument",
         previous: "← Back",
@@ -233,11 +231,11 @@ export class MusicStation {
         };
         this.cliqueListenButton.textContent =
             isPlaying(fasnachtMusicStyles[0])
-                ? texts.pause : texts.audioSample;
+                ? texts.pause : texts.listen;
 
         this.guggenListenButton.textContent =
             isPlaying(fasnachtMusicStyles[1])
-                ? texts.pause : texts.audioSample;
+                ? texts.pause : texts.listen;
 
         this.piccoloListenButton.textContent =
             isPlaying(fasnachtInstruments[1])
